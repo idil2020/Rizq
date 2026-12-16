@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6e31b8">
+  <meta name="description" content="Discover trusted local skills, services, and spaces with Rizq.">
+  <title>Rizq — Skills, Spaces &amp; Opportunities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Rizq home">
+      <img src="image/logo.jpeg" alt="Rizq — Skills, Work, Opportunity">
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" data-i18n-aria="nav.openMenu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home"><span class="nav-icon" aria-hidden="true">⌂</span><span data-i18n="nav.home">Home</span></a>
+      <a class="nav-link" href="#skills"><span class="nav-icon" aria-hidden="true">♧</span><span data-i18n="nav.skills">Skills</span></a>
+      <a class="nav-link" href="#spaces"><span class="nav-icon" aria-hidden="true">⌂</span><span data-i18n="nav.spaces">Spaces</span></a>
+      <a class="nav-link" href="#listings"><span class="nav-icon" aria-hidden="true">▦</span><span data-i18n="nav.bookings">My bookings</span></a>
+      <button class="nav-link" type="button" data-open-auth="login"><span class="nav-icon" aria-hidden="true">☏</span><span data-i18n="nav.messages">Messages</span><span class="nav-count">3</span></button>
+      <span class="nav-section-label" data-i18n="nav.community">Community chat</span>
+      <a class="nav-link nav-sublink" href="#how-it-works"><span class="nav-icon" aria-hidden="true">▱</span><span data-i18n="nav.workChats">Work chats</span></a>
+      <a class="nav-link nav-sublink" href="#how-it-works"><span class="nav-icon" aria-hidden="true">♧</span><span data-i18n="nav.discussions">Discussions</span></a>
+      <button class="nav-link nav-sublink" type="button" data-open-auth="signup"><span class="nav-icon" aria-hidden="true">＋</span><span data-i18n="nav.createGroup">Create group</span></button>
+      <a class="nav-link" href="#how-it-works"><span class="nav-icon" aria-hidden="true">♙</span><span data-i18n="nav.profile">Profile</span></a>
+      <button class="list-service-button" type="button" data-open-auth="signup"><span aria-hidden="true">＋</span><span data-i18n="nav.listService">List your service<br>or space</span></button>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="dashboard-toolbar">
+      <form class="search-bar" id="hero-search" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label class="sr-only" for="search-input">Search skills, services, or spaces</label>
+        <input id="search-input" type="search" placeholder="Search for skills, services or spaces..." data-i18n-placeholder="toolbar.search" autocomplete="off">
+        <label class="sr-only" for="search-type" data-i18n="toolbar.searchType">Search type</label>
+        <select id="search-type" aria-label="Search type">
+          <option value="all" data-i18n="filter.everything">Everything</option>
+          <option value="skill" data-i18n="nav.skills">Skills</option>
+          <option value="space" data-i18n="nav.spaces">Spaces</option>
+        </select>
+        <button type="submit" class="search-submit">Search <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="toolbar-spacer"></div>
+      <label class="toolbar-choice location-choice">
+        <span aria-hidden="true">⌖</span>
+        <span class="sr-only" data-i18n="toolbar.locationLabel">Location</span>
+        <select id="location-select" aria-label="Location" data-i18n-aria="toolbar.locationLabel">
+          <option value="all" data-i18n="locations.all">Malaysia</option>
+          <option value="kuala-lumpur" data-i18n="locations.kualaLumpur">Kuala Lumpur</option>
+          <option value="petaling-jaya" data-i18n="locations.petalingJaya">Petaling Jaya</option>
+          <option value="shah-alam" data-i18n="locations.shahAlam">Shah Alam</option>
+          <option value="subang-jaya" data-i18n="locations.subangJaya">Subang Jaya</option>
+        </select>
+        <span aria-hidden="true">⌄</span>
+      </label>
+      <label class="toolbar-choice language-choice">
+        <span aria-hidden="true">◎</span>
+        <span class="sr-only" data-i18n="toolbar.languageLabel">Language</span>
+        <select id="language-select" aria-label="Language" data-i18n-aria="toolbar.languageLabel">
+          <option value="en">English</option>
+          <option value="so">Soomaali</option>
+          <option value="ms">Bahasa Melayu</option>
+          <option value="ar">العربية</option>
+        </select>
+        <span aria-hidden="true">⌄</span>
+      </label>
+      <div class="toolbar-auth">
+        <button class="button button-quiet" type="button" data-open-auth="login" data-i18n="auth.login">Log in</button>
+        <button class="button button-primary button-small" type="button" data-open-auth="signup" data-i18n="auth.signup">Sign up</button>
+      </div>
+    </div>
+
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero.eyebrow">Skills · Spaces · Opportunities</span></div>
+        <h1><span class="hero-brand-name" data-i18n="hero.brand">Rizq</span><br><span class="hero-title-line" data-i18n="hero.title">One Platform.</span><br><span class="hero-title-accent" data-i18n="hero.accent">Two Opportunities.</span></h1>
+        <p class="hero-description" data-i18n="hero.description">Discover talented people and welcoming spaces in your community. Find what you need, share what you do, and grow together.</p>
+        <a class="button button-primary hero-cta" href="#skills"><span data-i18n="hero.explore">Explore now</span><span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-label="Discover local talent on Rizq">
+        <div class="hero-image-main">
+          <img src="image/hero-baker.jpeg" alt="A baker decorating a fruit cake">
+        </div>
+        <p class="hero-quote"><span data-i18n="hero.quote">Together,<br>we create<br>opportunities</span> <span aria-hidden="true">♡</span></p>
+        <div class="phone-preview" aria-hidden="true">
+          <div class="phone-speaker"></div>
+          <div class="phone-screen">
+            <img class="phone-logo" src="image/logo.jpeg" alt="">
+            <strong><span data-i18n="hero.title">One Platform.</span><br><span data-i18n="hero.accent">Two Opportunities.</span></strong>
+            <div class="phone-search">⌕ <span data-i18n="phone.search">Start a search...</span></div>
+            <div class="phone-tiles"><span>▣<small data-i18n="nav.skills">Skills</small></span><span>⌂<small data-i18n="nav.spaces">Spaces</small></span></div>
+            <small class="phone-caption" data-i18n="phone.popular">Popular near you</small>
+            <img class="phone-feature" src="image/WhatsApp Image 2026-12-17 at 6.15.49 AM (1).jpeg" alt="">
+            <span class="phone-home"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="discover-section section-wrap" id="skills">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow" data-i18n="discover.eyebrow">Browse the community</div>
+          <h2 data-i18n="discover.title">What are you looking for?</h2>
+        </div>
+        <a class="text-link" href="#listings"><span data-i18n="actions.viewAll">View all</span> <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="category-grid">
+        <button class="category-card category-skills" type="button" data-category="skill">
+          <span class="category-symbol category-symbol-skills" aria-hidden="true">▣</span>
+          <span class="category-text"><span class="category-kicker" data-i18n="category.skillsKicker">Learn, make, grow</span><strong data-i18n="nav.skills">Skills</strong><span data-i18n="category.skillsDescription">Offer and find services from your community.</span><span class="category-cta"><span data-i18n="category.browseSkills">Browse skills</span><b aria-hidden="true">→</b></span></span>
+          <span class="category-thumbnails" aria-hidden="true">
+            <img src="image/WhatsApp Image 2026-12-17 at 6.15.39 AM (1).jpeg" alt="" loading="lazy">
+            <img src="image/WhatsApp Image 2026-12-17 at 6.15.46 AM.jpeg" alt="" loading="lazy">
+            <img src="image/WhatsApp Image 2026-12-17 at 6.15.47 AM.jpeg" alt="" loading="lazy">
+            <img src="image/WhatsApp Image 2026-12-17 at 6.15.48 AM.jpeg" alt="" loading="lazy">
+          </span>
+        </button>
+        <button class="category-card category-spaces" type="button" data-category="space" id="spaces">
+          <span class="category-symbol category-symbol-spaces" aria-hidden="true">⌂</span>
+          <span class="category-text"><span class="category-kicker" data-i18n="category.spacesKicker">Make room for it</span><strong data-i18n="nav.spaces">Spaces</strong><span data-i18n="category.spacesDescription">Rent and book a place for your next occasion.</span><span class="category-cta"><span data-i18n="category.browseSpaces">Browse spaces</span><b aria-hidden="true">→</b></span></span>
+          <span class="category-thumbnails" aria-hidden="true">
+            <img src="image/WhatsApp Image 2026-12-17 at 6.15.45 AM.jpeg" alt="" loading="lazy">
+            <img src="image/WhatsApp Image 2026-12-17 at 6.15.49 AM.jpeg" alt="" loading="lazy">
+            <img src="image/WhatsApp Image 2026-12-17 at 6.15.43 AM.jpeg" alt="" loading="lazy">
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="trust-strip section-wrap" aria-label="Why choose Rizq">
+      <div class="trust-item"><span class="trust-symbol">♡</span><span><strong data-i18n="trust.safe">Safe &amp; trusted</strong><small data-i18n="trust.community">Community</small></span></div>
+      <div class="trust-item"><span class="trust-symbol">♧</span><span><strong data-i18n="trust.verified">Verified profiles</strong><small data-i18n="trust.reviews">&amp; reviews</small></span></div>
+      <div class="trust-item"><span class="trust-symbol">⌘</span><span><strong data-i18n="trust.support">Support for</strong><small data-i18n="trust.locals">locals &amp; newcomers</small></span></div>
+      <div class="trust-item"><span class="trust-symbol">♡</span><span><strong data-i18n="trust.stronger">Build a stronger</strong><small data-i18n="trust.malaysia">Malaysia together</small></span></div>
+    </section>
+
+    <section class="listings-section" id="listings">
+      <div class="section-wrap">
+        <div class="section-heading listings-heading">
+          <div>
+            <div class="eyebrow">Handpicked for you</div>
+            <h2 id="listing-title" data-i18n="listings.title">Popular near you</h2>
+            <p id="listing-description" data-i18n="listings.description">A few lovely finds to get you started.</p>
+          </div>
+          <div class="listing-controls">
+            <label class="sr-only" for="listing-filter" data-i18n="toolbar.filterListings">Filter listings</label>
+            <select id="listing-filter">
+              <option value="all" data-i18n="filter.all">All listings</option>
+              <option value="skill" data-i18n="category.skillsFull">Skills &amp; services</option>
+              <option value="space" data-i18n="nav.spaces">Spaces</option>
+            </select>
+            <button type="button" class="view-all" id="view-all"><span data-i18n="actions.viewAll">View all</span> <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <p class="results-message" id="results-message" aria-live="polite"></p>
+        <div class="listing-grid" id="listing-grid">
+          <article class="listing-card" data-type="skill" data-location="kuala-lumpur" data-search="cake baking dessert pastry celebration">
+            <div class="listing-image"><img src="image/WhatsApp Image 2026-12-17 at 6.15.49 AM (1).jpeg" alt="Freshly decorated fruit cake" loading="lazy"><span class="listing-badge" data-i18n="listings.popular">Popular</span><button class="favorite-button" type="button" aria-label="Save Cake baking" data-save-key="services.cake" aria-pressed="false">♡</button></div>
+            <div class="listing-info"><div class="listing-topline"><span class="listing-type" data-i18n="types.baking">Baking</span><span class="rating">★ 4.9 <small>(28)</small></span></div><h3 data-i18n="services.cake">Cake baking</h3><div class="listing-bottom"><span class="location">⌖ <span data-i18n="locations.kualaLumpur">Kuala Lumpur</span></span><strong data-i18n="prices.cake">From RM 80</strong></div><button class="listing-action" type="button" data-open-auth="signup"><span data-i18n="actions.ask">Ask about this</span><span aria-hidden="true">→</span></button></div>
+          </article>
+          <article class="listing-card" data-type="skill" data-location="petaling-jaya" data-search="graphic design digital creative branding art">
+            <div class="listing-image"><img src="image/WhatsApp Image 2026-12-17 at 6.15.49 AM (2).jpeg" alt="Designer working on a creative project" loading="lazy"><button class="favorite-button" type="button" aria-label="Save Graphic design" data-save-key="services.design" aria-pressed="false">♡</button></div>
+            <div class="listing-info"><div class="listing-topline"><span class="listing-type" data-i18n="types.creative">Creative</span><span class="rating">★ 4.8 <small>(16)</small></span></div><h3 data-i18n="services.design">Graphic design</h3><div class="listing-bottom"><span class="location">⌖ <span data-i18n="locations.petalingJaya">Petaling Jaya</span></span><strong data-i18n="prices.design">From RM 100</strong></div><button class="listing-action" type="button" data-open-auth="signup"><span data-i18n="actions.ask">Ask about this</span><span aria-hidden="true">→</span></button></div>
+          </article>
+          <article class="listing-card" data-type="skill" data-location="kuala-lumpur" data-search="computer programming coding web development software technology">
+            <div class="listing-image"><img src="image/WhatsApp Image 2026-12-17 at 6.18.10 AM (1).jpeg" alt="Developer working on a computer" loading="lazy"><span class="listing-badge badge-green" data-i18n="listings.new">New</span><button class="favorite-button" type="button" aria-label="Save Coding lessons" data-save-key="services.coding" aria-pressed="false">♡</button></div>
+            <div class="listing-info"><div class="listing-topline"><span class="listing-type" data-i18n="types.technology">Technology</span><span class="rating">★ 5.0 <small>(9)</small></span></div><h3 data-i18n="services.coding">Coding lessons</h3><div class="listing-bottom"><span class="location">⌖ <span data-i18n="locations.kualaLumpur">Kuala Lumpur</span></span><strong data-i18n="prices.coding">From RM 60</strong></div><button class="listing-action" type="button" data-open-auth="signup"><span data-i18n="actions.ask">Ask about this</span><span aria-hidden="true">→</span></button></div>
+          </article>
+          <article class="listing-card" data-type="space" data-location="shah-alam" data-search="event hall venue wedding party gathering celebration">
+            <div class="listing-image"><img src="image/WhatsApp Image 2026-12-17 at 6.15.45 AM.jpeg" alt="Bright event hall prepared for a gathering" loading="lazy"><span class="listing-badge" data-i18n="listings.favorite">Guest favorite</span><button class="favorite-button" type="button" aria-label="Save Event hall" data-save-key="spaces.eventHall" aria-pressed="false">♡</button></div>
+            <div class="listing-info"><div class="listing-topline"><span class="listing-type" data-i18n="types.eventSpace">Event space</span><span class="rating">★ 4.9 <small>(42)</small></span></div><h3 data-i18n="spaces.eventHall">Sunlit event hall</h3><div class="listing-bottom"><span class="location">⌖ <span data-i18n="locations.shahAlam">Shah Alam</span> · <span data-i18n="guests.100">100 guests</span></span><strong data-i18n="prices.eventHall">From RM 300</strong></div><button class="listing-action" type="button" data-open-auth="signup"><span data-i18n="actions.availability">Check availability</span><span aria-hidden="true">→</span></button></div>
+          </article>
+          <article class="listing-card" data-type="skill" data-location="subang-jaya" data-search="tutoring teaching lessons english math education">
+            <div class="listing-image"><img src="image/WhatsApp Image 2026-12-17 at 6.15.40 AM (1).jpeg" alt="Tutor teaching at a whiteboard" loading="lazy"><button class="favorite-button" type="button" aria-label="Save Private tutoring" data-save-key="services.tutoring" aria-pressed="false">♡</button></div>
+            <div class="listing-info"><div class="listing-topline"><span class="listing-type" data-i18n="types.teaching">Teaching</span><span class="rating">★ 4.9 <small>(21)</small></span></div><h3 data-i18n="services.tutoring">Private tutoring</h3><div class="listing-bottom"><span class="location">⌖ <span data-i18n="locations.subangJaya">Subang Jaya</span></span><strong data-i18n="prices.tutoring">From RM 50</strong></div><button class="listing-action" type="button" data-open-auth="signup"><span data-i18n="actions.ask">Ask about this</span><span aria-hidden="true">→</span></button></div>
+          </article>
+          <article class="listing-card" data-type="space" data-location="kuala-lumpur" data-search="meeting room office coworking workspace training class">
+            <div class="listing-image"><img src="image/WhatsApp Image 2026-12-17 at 6.15.49 AM.jpeg" alt="Warm, plant-filled meeting room" loading="lazy"><button class="favorite-button" type="button" aria-label="Save Meeting room" data-save-key="spaces.meetingRoom" aria-pressed="false">♡</button></div>
+            <div class="listing-info"><div class="listing-topline"><span class="listing-type" data-i18n="types.meetingSpace">Meeting space</span><span class="rating">★ 4.7 <small>(13)</small></span></div><h3 data-i18n="spaces.meetingRoom">Creative meeting room</h3><div class="listing-bottom"><span class="location">⌖ <span data-i18n="locations.kualaLumpur">Kuala Lumpur</span> · <span data-i18n="guests.12">12 guests</span></span><strong data-i18n="prices.meetingRoom">From RM 45/hr</strong></div><button class="listing-action" type="button" data-open-auth="signup"><span data-i18n="actions.availability">Check availability</span><span aria-hidden="true">→</span></button></div>
+          </article>
+        </div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌕</span><h3 data-i18n="listings.emptyTitle">No matches just yet</h3><p data-i18n="listings.emptyDescription">Try a different search or browse all listings.</p><button class="button button-primary" type="button" id="clear-search" data-i18n="actions.clearSearch">Clear search</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section section-wrap" id="how-it-works">
+      <div class="how-copy"><div class="eyebrow" data-i18n="how.eyebrow">Simple by design</div><h2 data-i18n="how.title">Good things start with a hello.</h2><p data-i18n="how.description">Rizq brings people together to find useful services, share their skills, and make space for the moments that matter.</p><button type="button" class="button button-primary" data-open-auth="signup"><span data-i18n="how.join">Join the community</span> <span aria-hidden="true">↗</span></button></div>
+      <div class="steps">
+        <div class="step"><span class="step-number">01</span><div>        <h3 data-i18n="how.step1Title">Find your fit</h3><p data-i18n="how.step1">Search local skills and spaces by what matters to you.</p></div><span class="step-icon" aria-hidden="true">⌕</span></div>
+        <div class="step"><span class="step-number">02</span><div>        <h3 data-i18n="how.step2Title">Say hello</h3><p data-i18n="how.step2">Connect directly and ask the questions that matter.</p></div><span class="step-icon" aria-hidden="true">♡</span></div>
+        <div class="step"><span class="step-number">03</span><div>        <h3 data-i18n="how.step3Title">Grow together</h3><p data-i18n="how.step3">Support local talent and make something wonderful happen.</p></div><span class="step-icon" aria-hidden="true">✧</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap">
+    <a class="footer-brand" href="#home"><img src="image/logo.jpeg" alt="Rizq"></a>
+    <p><span data-i18n="footer.tagline">Skills. Spaces. Opportunities.</span><br><span data-i18n="footer.slogan">Together, we create opportunities.</span></p>
+    <span class="footer-note"><span data-i18n="footer.note">Made for community, with care.</span> <span aria-hidden="true">♡</span></span>
+  </footer>
+
+  <div class="modal-backdrop" id="auth-modal" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="modal-close" type="button" aria-label="Close dialog" data-i18n-aria="auth.close">×</button>
+      <div class="auth-brand"><img src="image/logo.jpeg" alt="Rizq"></div>
+      <div class="eyebrow" id="auth-eyebrow">Your next chapter starts here</div>
+      <h2 id="auth-title">Welcome to Rizq</h2>
+      <p class="auth-intro" id="auth-intro">Sign in to find your people and make good things happen.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Account action">
+        <button class="auth-tab active" type="button" role="tab" aria-selected="true" data-auth-tab="login" data-i18n="auth.login">Log in</button>
+        <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="signup" data-i18n="auth.createAccount">Create account</button>
+      </div>
+      <form class="auth-form" id="auth-form">
+        <div class="signup-only" hidden>
+          <label for="full-name" data-i18n="auth.name">Your name</label>
+          <input id="full-name" name="name" type="text" autocomplete="name" placeholder="e.g. Aisha Rahman" data-i18n-placeholder="auth.namePlaceholder" required>
+        </div>
+        <label for="email" data-i18n="auth.email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" data-i18n-placeholder="auth.emailPlaceholder" required>
+        <label for="password" data-i18n="auth.password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" data-i18n-placeholder="auth.passwordPlaceholder" required>
+        <div class="signup-only" hidden>
+          <label for="account-type" data-i18n="auth.accountType">I want to join as</label>
+          <select id="account-type" name="accountType">
+            <option data-i18n="roles.customer">Customer</option><option data-i18n="roles.provider">Service Provider</option><option data-i18n="roles.owner">Space Owner</option><option data-i18n="roles.both">Service Provider and Space Owner</option>
+          </select>
+        </div>
+        <button class="button button-primary auth-submit" type="submit"><span data-i18n="auth.login">Log in</span> <span aria-hidden="true">→</span></button>
+        <p class="auth-notice" id="auth-notice" aria-live="polite" data-i18n="auth.notice">Demo only — your details are not sent or stored.</p>
+      </form>
+      <p class="auth-switch"><span id="auth-switch-prompt">New to Rizq?</span> <button type="button" data-switch-auth="signup">Create an account</button></p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
